@@ -1,0 +1,17 @@
+workflows:
+  pay-go-android:
+    name: PAY GO Android Build
+    instance_type: linux_x2
+    max_build_duration: 60
+    working_directory: mobile
+    environment:
+      flutter: stable
+    scripts:
+      - name: Create Android project
+        script: flutter create --platforms=android .
+      - name: Install dependencies
+        script: flutter pub get
+      - name: Build PAY GO
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
